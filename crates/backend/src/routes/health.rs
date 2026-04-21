@@ -11,6 +11,11 @@ pub fn health() -> Json<HealthResponse> {
     Json(HealthResponse { status: "ok" })
 }
 
+#[rocket::get("/health")]
+pub fn health_root() -> Json<HealthResponse> {
+    Json(HealthResponse { status: "ok" })
+}
+
 #[cfg(test)]
 mod tests {
     use rocket::http::Status;

@@ -51,9 +51,7 @@ pub fn note_editor_page(props: &NoteEditorProps) -> Html {
             {
                 if storage::get_token().is_none() {
                     navigator.push(&Route::Login);
-                    return || ();
-                }
-                if let Some(id) = note_id {
+                } else if let Some(id) = note_id {
                     spawn_local(async move {
                         match get_note(&id).await {
                             Ok(note) => {

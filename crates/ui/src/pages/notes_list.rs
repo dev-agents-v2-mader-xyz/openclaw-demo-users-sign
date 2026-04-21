@@ -28,15 +28,15 @@ pub fn notes_list_page() -> Html {
             {
                 if storage::get_token().is_none() {
                     navigator.push(&Route::Login);
-                    return || ();
+                } else {
+                    spawn_local(async move {
+                        match list_notes().await {
+                            Ok(list) => notes.set(list),
+                            Err(msg) => error.set(Some(msg)),
+                        }
+                        loading.set(false);
+                    });
                 }
-                spawn_local(async move {
-                    match list_notes().await {
-                        Ok(list) => notes.set(list),
-                        Err(msg) => error.set(Some(msg)),
-                    }
-                    loading.set(false);
-                });
             }
             #[cfg(not(target_arch = "wasm32"))]
             {

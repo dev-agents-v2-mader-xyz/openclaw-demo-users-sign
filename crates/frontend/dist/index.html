@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>openclaw-demo</title>
+    <link rel="stylesheet" href="/tailwind-62ce726de0ed366c.css" integrity="sha384-/zrRfDyAy6Tp7/sGBrKAM6mFWnDwmIbjIjCNvhtHzr9PXzLNIyCz91PKBuzmvnfg"/>
+    
+<script type="module">
+import init, * as bindings from '/frontend-f5368bb49e0ce235.js';
+const wasm = await init({ module_or_path: '/frontend-f5368bb49e0ce235_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="/frontend-f5368bb49e0ce235.js" crossorigin="anonymous" integrity="sha384-MggkCSntq5PXLWyQ9TVtdnNGHQKeq2C31epxpISvK5GYpScNMbav3pt9CfSxTl9H"><link rel="preload" href="/frontend-f5368bb49e0ce235_bg.wasm" crossorigin="anonymous" integrity="sha384-xYfdu23ZBiEuQ0E6eOzSqTI8N6OoRxw0ZK5/PJzmOOGUAgoswaxGmPYi9Dq0mCva" as="fetch" type="application/wasm"></head>
+<body>
+</body>
+</html>

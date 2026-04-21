@@ -6,6 +6,7 @@ mod routes;
 
 use auth::{JwtSecret, SupabaseIssuer};
 use rocket::fairing::AdHoc;
+use rocket::fs::FileServer;
 use rocket::http::Header;
 use rocket::{Build, Rocket};
 
@@ -53,6 +54,8 @@ pub fn build_rocket() -> Rocket<Build> {
                 routes::notes::delete_note,
             ],
         )
+        .mount("/", rocket::routes![routes::health::health_root])
+        .mount("/", FileServer::from("/app/dist").rank(20))
 }
 
 #[rocket::main]
