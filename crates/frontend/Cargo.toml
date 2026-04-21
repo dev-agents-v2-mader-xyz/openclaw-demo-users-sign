@@ -1,0 +1,15 @@
+[package]
+name = "frontend"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "frontend"
+path = "src/main.rs"
+
+[dependencies]
+ui = { path = "../ui", features = ["web"] }
+yew = { version = "0.21", features = ["csr"] }
+
+[profile.release]
+opt-level = "s"

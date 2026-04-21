@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "openclaw-demo",
+  "version": "0.1.0",
+  "identifier": "xyz.mader.openclaw-demo-users-sign",
+  "build": {
+    "frontendDist": "../ui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "openclaw-demo",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 600,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' https://xoryyknrowwsodrdjtua.supabase.co https://openclaw-demo-users-sign.mader.xyz; script-src 'self' 'wasm-unsafe-eval'"
+    }
+  }
+}
